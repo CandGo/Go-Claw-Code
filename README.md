@@ -118,16 +118,19 @@
 
 ### 前置条件
 
-- Go 1.24+
+- Go 1.24.2+
 - API Key（Anthropic、智谱、DeepSeek 或任何 OpenAI 兼容端点）
 
 ### 构建
 
 ```bash
-git clone https://github.com/candgo1/go-claw.git
-cd go-claw
+git clone https://github.com/CandGo/Go-Claw-Code.git
+cd Go-Claw-Code
 go build ./cmd/go-claw-code/
+./go-claw-code --help
 ```
+
+默认以 `read-only` 模式启动。可通过 `--permission-mode` 或 `CLAW_PERMISSION_MODE` 显式选择 `workspace-write` 或 `danger-full-access`。Windows 下的可执行文件名为 `go-claw-code.exe`。
 
 ### 运行
 

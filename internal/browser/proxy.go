@@ -15,7 +15,6 @@ import (
 	"strings"
 	"sync"
 	"sync/atomic"
-	"syscall"
 	"time"
 
 	"github.com/gorilla/websocket"
@@ -1349,17 +1348,6 @@ func devToolsActivePortPaths() []string {
 		)
 	}
 	return paths
-}
-
-// setDetachAttr sets process attributes for detached child process.
-func setDetachAttr(cmd *exec.Cmd) {
-	if runtime.GOOS == "windows" {
-		cmd.SysProcAttr = &syscall.SysProcAttr{
-			CreationFlags: 0x00000008 | 0x00000200, // DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
-		}
-	}
-	// Unix: no SysProcAttr needed -- child inherits process group by default
-	// when parent exits, child continues as orphan
 }
 
 // findChrome locates the Chrome executable on the system.
