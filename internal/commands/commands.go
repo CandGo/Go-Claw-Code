@@ -183,6 +183,9 @@ func cmdModel(args string) (string, error) {
 		return fmt.Sprintf("Model set to: %s", args), nil
 	}
 	current := os.Getenv("CLAW_MODEL")
+	if globalRuntimeControl != nil {
+		current = globalRuntimeControl.Model()
+	}
 	if current == "" {
 		current = os.Getenv("ANTHROPIC_MODEL")
 	}
@@ -204,6 +207,9 @@ func cmdPermissions(args string) (string, error) {
 		return fmt.Sprintf("Permission mode set to: %s", args), nil
 	}
 	current := os.Getenv("CLAW_PERMISSION_MODE")
+	if globalRuntimeControl != nil {
+		current = globalRuntimeControl.PermissionMode()
+	}
 	if current == "" {
 		current = "danger-full-access"
 	}

@@ -806,6 +806,7 @@ func (rt *ConversationRuntime) SetSystemPromptBuilder(builder *SystemPromptBuild
 
 // SetPermissionPrompter sets the interactive permission prompter.
 func (rt *ConversationRuntime) SetPermissionPrompter(prompter PermissionPrompter) {
+	rt.permissionPrompter = prompter
 	rt.policy = rt.policy.WithPrompter(prompter)
 }
 

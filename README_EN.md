@@ -118,16 +118,19 @@ Works with any Anthropic-compatible API endpoint:
 
 ### Prerequisites
 
-- Go 1.24+
+- Go 1.24.2+
 - An API key (Anthropic, Zhipu, DeepSeek, or any OpenAI-compatible endpoint)
 
 ### Build
 
 ```bash
-git clone https://github.com/candgo1/go-claw.git
-cd go-claw
+git clone https://github.com/CandGo/Go-Claw-Code.git
+cd Go-Claw-Code
 go build ./cmd/go-claw-code/
+./go-claw-code --help
 ```
+
+The CLI starts in `read-only` mode. Use `--permission-mode` or `CLAW_PERMISSION_MODE` to opt into `workspace-write` or `danger-full-access`. On Windows the executable is `go-claw-code.exe`.
 
 ### Run
 

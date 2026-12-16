@@ -6,7 +6,7 @@
 *.dylib
 *.test
 *.out
-go-claw-code
+/go-claw-code
 
 # Build
 go.work
